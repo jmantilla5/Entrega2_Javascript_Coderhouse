@@ -2,15 +2,117 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <title>Simulador de Loteria Miloto de Colombia</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Simulador de Lotería MiLoto</title>
+    <link rel="stylesheet" href="assets/css/styles.css" />
   </head>
   <body>
-    <h1>Simulador de MiLoto</h1>
-    <p>
-      Este simulador permite al usuario elegir 5 números distintos del 1 al 39
-      para jugar MiLoto, una loteria muy famosa en Colombia. El sistema generá 5
-      números ganadores aleatorios y comparará cuántos aciertos se dan.
-    </p>
-    <script src="main.js"></script>
+    <header class="container">
+      <h1>Simulador de MiLoto</h1>
+      <p class="lead">
+        Elige <strong>5 números</strong> distintos entre
+        <strong>1 y 39</strong> o usa <em>Suerte automática</em>.
+      </p>
+    </header>
+
+    <main class="container grid">
+      <section class="card">
+        <h2>Tu jugada</h2>
+        <form id="form-jugada" class="form">
+          <div class="inputs-grid">
+            <div class="input-group">
+              <label for="n1">N° 1</label>
+              <input
+                id="n1"
+                name="n1"
+                type="number"
+                min="1"
+                max="39"
+                required
+              />
+              <small class="error" data-error-for="n1"></small>
+            </div>
+            <div class="input-group">
+              <label for="n2">N° 2</label>
+              <input
+                id="n2"
+                name="n2"
+                type="number"
+                min="1"
+                max="39"
+                required
+              />
+              <small class="error" data-error-for="n2"></small>
+            </div>
+            <div class="input-group">
+              <label for="n3">N° 3</label>
+              <input
+                id="n3"
+                name="n3"
+                type="number"
+                min="1"
+                max="39"
+                required
+              />
+              <small class="error" data-error-for="n3"></small>
+            </div>
+            <div class="input-group">
+              <label for="n4">N° 4</label>
+              <input
+                id="n4"
+                name="n4"
+                type="number"
+                min="1"
+                max="39"
+                required
+              />
+              <small class="error" data-error-for="n4"></small>
+            </div>
+            <div class="input-group">
+              <label for="n5">N° 5</label>
+              <input
+                id="n5"
+                name="n5"
+                type="number"
+                min="1"
+                max="39"
+                required
+              />
+              <small class="error" data-error-for="n5"></small>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="button" id="btn-aleatorio" class="btn secondary">
+              🎲 Suerte automática
+            </button>
+            <button type="submit" class="btn primary">Jugar</button>
+            <button type="button" id="btn-limpiar" class="btn danger">
+              🗑️ Borrar
+            </button>
+          </div>
+
+          <div class="help">
+            <p>
+              Reglas: 5 números únicos entre 1 y 39. Sin repetidos ni fuera de
+              rango.
+            </p>
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Resultado</h2>
+        <div id="resultado" class="resultado">
+          <p class="muted">Aún no has jugado.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; Julian Mantilla. Todos los derechos reservados. 2025</p>
+    </footer>
+
+    <script src="assets/js/app.js" defer></script>
   </body>
 </html>
